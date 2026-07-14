@@ -1,0 +1,29 @@
+
+<div class="container mt-5">
+  <h2>Your Bookings</h2>
+
+  <div *ngIf="loading">Loading...</div>
+
+  <div *ngIf="bookings.length > 0; else noBookings">
+    <div *ngFor="let booking of bookings" class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">User: {{ booking.userName }}</h5>
+        <p>Description: {{ booking.description }}</p>
+        <p>Location: {{ booking.userLocation }}</p>
+        <p>Contact: {{ booking.userContact }}</p>
+        <p>Status: {{ booking.status }}</p>
+
+        <button *ngIf="booking.status === 'Pending'" class="btn btn-success" (click)="acceptBooking(booking.id)">
+          Accept
+        </button>
+        <button *ngIf="booking.status === 'Pending'" class="btn btn-danger" (click)="rejectBooking(booking.id)">
+          Reject
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noBookings>
+    <p>No bookings available.</p>
+  </ng-template>
+</div>

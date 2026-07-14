@@ -1,0 +1,24 @@
+<div class="container mt-5">
+  <h2>Service Person Registration</h2>
+  <div class="form-group mb-3">
+    <label>Name</label>
+    <input class="form-control" [(ngModel)]="name" placeholder="Enter your name" />
+  </div>
+  <div class="form-group mb-3">
+    <label>Contact</label>
+    <input class="form-control" [(ngModel)]="contact" placeholder="Enter your contact number" />
+  </div>
+  <div class="form-group mb-3">
+    <label>Service Type</label>
+    <input class="form-control" [(ngModel)]="serviceType" placeholder="E.g. AC Repair, Plumbing" />
+  </div>
+  <div class="form-group mb-3">
+    <label>Location</label>
+    <input class="form-control" [(ngModel)]="location" placeholder="Enter your location" />
+  </div>
+  <div class="form-group mb-3">
+    <label>Experience</label>
+    <input class="form-control" [(ngModel)]="experience" placeholder="e.g. 3 years" />
+  </div>
+  <button class="btn btn-primary" (click)="register()">Submit Request</button>
+</div>

@@ -1,0 +1,19 @@
+<div class="container mt-5">
+  <h2>Your Bookings</h2>
+
+  <div *ngIf="bookings.length === 0" class="alert alert-info">
+    You don't have any bookings yet.
+  </div>
+
+  <div *ngFor="let booking of bookings" class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">
+        {{ booking.serviceType || 'Service' }} with {{ booking.servicePersonName || 'Unknown' }}
+      </h5>
+      <p><strong>Date:</strong> {{ booking.bookingDate || 'N/A' }}</p>
+      <p><strong>Time Slot:</strong> {{ booking.bookingTime || 'N/A' }}</p>
+      <p><strong>Contact:</strong> {{ booking.servicePersonContact || 'N/A' }}</p>
+      <p><strong>Status:</strong> {{ booking.status || 'Pending' }}</p>
+    </div>
+  </div>
+</div>

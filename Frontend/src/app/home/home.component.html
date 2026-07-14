@@ -1,0 +1,33 @@
+<div style="background-image: url('/assets/image/homeserviceimg4.jpg'); 
+            height: 100vh; 
+            background-size: cover; 
+            background-repeat: no-repeat; 
+            background-position: center;">
+
+
+<div class="d-flex justify-content-center align-items-center vh-100 flex-column text-center">
+  <h1 class="mb-4">Welcome to Our Service Booking System!</h1>
+
+  
+  <button class="btn btn-primary mb-3" (click)="toggleLoginOptions()">Login</button>
+
+  
+  <div *ngIf="showLoginOptions">
+    <button class="btn btn-secondary m-2" (click)="showUserLoginForm = !showUserLoginForm">User</button>
+    <button class="btn btn-secondary m-2" (click)="showProviderLoginForm = !showProviderLoginForm">Service Person</button>
+  </div>
+
+  
+  <div *ngIf="showUserLoginForm" class="mt-3 w-50">
+    <input type="text" [(ngModel)]="userName" placeholder="Enter your name" class="form-control mb-2" />
+    <input type="text" [(ngModel)]="userContact" placeholder="Enter your contact" class="form-control mb-2" />
+    <button class="btn btn-success" (click)="loginAsUser()">Login as User</button>
+  </div>
+
+  
+  <div *ngIf="showProviderLoginForm" class="mt-3 w-50">
+    <input type="text" [(ngModel)]="providerName" placeholder="Enter your name" class="form-control mb-2" />
+    <button class="btn btn-success" (click)="loginAsProvider()">Login as Provider</button>
+  </div>
+</div>
+</div>
